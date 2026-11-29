@@ -12,4 +12,6 @@ $pesterConfig = New-PesterConfiguration -Hashtable @{
     }
 }
 $result = Invoke-Pester -Configuration $pesterConfig
-exit $result.FailedCount
+# FailedCount stays 0 when a test file fails to load, so check the overall result.
+if ($result.Result -ne 'Passed') { exit 1 }
+exit 0
